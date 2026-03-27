@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I'm Sorry ❤️</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffd6e7, #ffeef5, #fce4ec);
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    .hearts {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -50px;
+      color: rgba(255, 105, 180, 0.35);
+      animation: floatUp linear infinite;
+      font-size: 20px;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      max-width: 850px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(16px);
+      border-radius: 28px;
+      padding: 40px 30px;
+      box-shadow: 0 20px 50px rgba(214, 51, 132, 0.15);
+      text-align: center;
+      animation: fadeIn 1.5s ease;
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .top-heart {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      color: #d63384;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: #8e4b6d;
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+    }
+
+    .photo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .photo {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 6px solid #fff;
+      box-shadow: 0 12px 30px rgba(214, 51, 132, 0.2);
+      transition: transform 0.4s ease;
+      background: #fff;
+    }
+
+    .photo:hover {
+      transform: scale(1.05);
+    }
+
+    .message {
+      background: rgba(255, 240, 246, 0.8);
+      padding: 28px;
+      border-radius: 22px;
+      color: #5e2b45;
+      font-size: 1.15rem;
+      line-height: 1.9;
+      text-align: left;
+      box-shadow: inset 0 0 0 1px rgba(214, 51, 132, 0.08);
+    }
+
+    .message p {
+      margin-bottom: 16px;
+    }
+
+    .message p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight {
+      color: #d63384;
+      font-weight: 700;
+    }
+
+    .signature {
+      margin-top: 28px;
+      font-size: 1.25rem;
+      color: #c2185b;
+      font-weight: bold;
+    }
+
+    .forgive-box {
+      margin-top: 35px;
+      padding: 24px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #fff0f6, #ffe3ec);
+      box-shadow: 0 12px 30px rgba(214, 51, 132, 0.08);
+    }
+
+    .forgive-box h2 {
+      color: #d63384;
+      margin-bottom: 12px;
+      font-size: 1.6rem;
+    }
+
+    .forgive-box p {
+      color: #7a3f5c;
+      font-size: 1rem;
+      margin-bottom: 18px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.25s ease;
+      font-weight: 600;
+    }
+
+    .yes-btn {
+      background: #ff5c93;
+      color: white;
+      box-shadow: 0 10px 20px rgba(255, 92, 147, 0.25);
+    }
+
+    .yes-btn:hover {
+      background: #e64980;
+      transform: translateY(-2px);
+    }
+
+    .maybe-btn {
+      background: white;
+      color: #d63384;
+      border: 2px solid #ffc2d6;
+    }
+
+    .maybe-btn:hover {
+      background: #fff5f9;
+      transform: translateY(-2px);
+    }
+
+    .hidden-message {
+      display: none;
+      margin-top: 20px;
+      color: #c2185b;
+      font-size: 1.15rem;
+      font-weight: 600;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .footer-note {
+      margin-top: 26px;
+      font-size: 0.95rem;
+      color: #9c5d78;
+    }
+
+    @media (max-width: 700px) {
+      .card {
+        padding: 28px 20px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .message {
+        font-size: 1.03rem;
+        padding: 22px;
+      }
+
+      .photo {
+        width: 145px;
+        height: 145px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts" id="hearts"></div>
+
+  <div class="card">
+    <div class="top-heart">💖</div>
+    <h1>I'm Truly Sorry</h1>
+    <p class="subtitle">This is from my heart… because you mean so much to me.</p>
+
+    <div class="photo-wrap">
+      <img src="myphoto.jpg" alt="My Photo" class="photo">
+    </div>
+
+    <div class="message">
+      <p>My Love,</p>
+
+      <p>
+        I know I have <span class="highlight">hurt you many times</span>, and the truth is...
+        I kept making the same mistakes again and again.
+      </p>
+
+      <p>
+        I never wanted to be the reason behind your pain.
+        I always wanted to <span class="highlight">love you, protect you, and care for you</span>,
+        but somewhere along the way, I failed to show that in the way you truly deserved.
+      </p>
+
+      <p>
+        I know I am <span class="highlight">not perfect</span>, and maybe I didn't make you feel as
+        happy, safe, and understood as I should have.
+        That hurts me deeply now, because I realize how much my actions affected your heart.
+      </p>
+
+      <p>
+        But today, I want to say this with complete honesty:
+        <span class="highlight">I want to understand you better.</span>
+        I want to listen more, care more, and love you in a way that makes you feel truly valued.
+      </p>
+
+      <p>
+        I am not asking you to forget everything in one moment…
+        I just want you to know that <span class="highlight">I am genuinely sorry</span>,
+        and my heart is full of regret for hurting someone so precious to me.
+      </p>
+
+      <p>
+        If love means learning, changing, and becoming better for the person you care about…
+        then I want to become better <span class="highlight">for you</span>.
+      </p>
+
+      <p>
+        No matter what happens, please remember this:
+        <span class="highlight">you are deeply special to me</span>,
+        and I never want to take your love for granted again.
+      </p>
+    </div>
+
+    <div class="signature">With all my heart, ❤️<br>Your Sorry Boy</div>
+
+    <div class="forgive-box">
+      <h2>Will you forgive me? 🥺</h2>
+      <p>I know I made mistakes… but my feelings for you are real.</p>
+
+      <div class="buttons">
+        <button class="yes-btn" onclick="showMessage('yes')">Yes, maybe ❤️</button>
+        <button class="maybe-btn" onclick="showMessage('maybe')">Still angry 😔</button>
+      </div>
+
+      <div class="hidden-message" id="responseMessage"></div>
+    </div>
+
+    <div class="footer-note">
+      Made with love, regret, and a heart that still cares for you 💗
+    </div>
+  </div>
+
+  <script>
+    const heartsContainer = document.getElementById("hearts");
+
+    for (let i = 0; i < 30; i++) {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (5 + Math.random() * 7) + "s";
+      heart.style.fontSize = (14 + Math.random() * 24) + "px";
+      heart.style.animationDelay = Math.random() * 6 + "s";
+      heartsContainer.appendChild(heart);
+    }
+
+    function showMessage(type) {
+      const msg = document.getElementById("responseMessage");
+
+      if (type === "yes") {
+        msg.innerHTML = "Thank you for giving my heart another chance... I promise to try better every day for you 💖";
+      } else {
+        msg.innerHTML = "You have every right to be upset... but I’ll still keep proving that my apology is real 🥺❤️";
+      }
+
+      msg.style.display = "block";
+    }
+  </script>
+</body>
+</html>
